@@ -64,7 +64,7 @@ LEFT JOIN latest_change AS llc ON llc.line_id = route.on_line_id AND llc.route_i
 
 
 
-CREATE OR REPLACE VIEW route.line_search AS
+CREATE OR REPLACE VIEW network.line_search AS
 WITH
   latest_change AS (
     SELECT DISTINCT ON (line_id, route_id) *
