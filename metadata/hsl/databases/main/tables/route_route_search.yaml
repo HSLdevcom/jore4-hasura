@@ -1,6 +1,8 @@
 table:
   name: route_search
-  schema: route
+  schema: network
+configuration:
+  custom_name: route_route_search
 array_relationships:
   - name: journey_patterns
     using:
@@ -10,4 +12,4 @@ array_relationships:
         insertion_order: null
         remote_table:
           name: journey_pattern
-          schema: journey_pattern
+          schema: network
