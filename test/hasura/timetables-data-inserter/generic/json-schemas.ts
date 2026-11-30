@@ -157,6 +157,7 @@ export const vehicleScheduleFrameSchema = z
       .transform((priority) => TimetablePriority[priority])
       .optional(),
     created_at: dateTimeSchema.optional(),
+    user_id: z.string().optional(),
 
     _vehicle_services: z.record(vehicleServiceSchema).optional(),
   })

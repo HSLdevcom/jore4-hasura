@@ -81,6 +81,7 @@ describe('Insert vehicle schedule frame', () => {
                     created_at,
                     ...toBeInserted,
                   }),
+                  user_id: null,
                 },
               ],
             },
@@ -106,10 +107,11 @@ describe('Insert vehicle schedule frame', () => {
     expect(response.rowCount).toEqual(vehicleScheduleFrames.length + 1);
     expect(response.rows).toEqual(
       expect.arrayContaining([
-        ...vehicleScheduleFrames,
+        ...vehicleScheduleFrames.map((frame) => ({ ...frame, user_id: null })),
         {
           created_at,
           ...toBeInserted,
+          user_id: null,
         },
       ]),
     );

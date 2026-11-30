@@ -3266,6 +3266,12 @@ COMMENT ON COLUMN vehicle_schedule.vehicle_schedule_frame.name_i18n IS 'Human-re
 COMMENT ON COLUMN vehicle_schedule.vehicle_schedule_frame.priority IS 'The priority of the timetable definition. The definition may be overridden by higher priority definitions.';
 
 --
+-- Name: COLUMN vehicle_schedule_frame.user_id; Type: COMMENT; Schema: vehicle_schedule; Owner: dbhasura
+--
+
+COMMENT ON COLUMN vehicle_schedule.vehicle_schedule_frame.user_id IS 'The authenticated subject (X-Hasura-User-Id) of the user who imported this frame. Set for staging frames imported from Hastus so that staging timetables are owned by and visible only to their importer. NULL for frames that have no known owner, e.g. non-staging frames.';
+
+--
 -- Name: COLUMN vehicle_schedule_frame.validity_end; Type: COMMENT; Schema: vehicle_schedule; Owner: dbhasura
 --
 
@@ -4698,6 +4704,12 @@ CREATE INDEX idx_vehicle_journey_journey_pattern_ref ON vehicle_journey.vehicle_
 CREATE INDEX idx_vehicle_journey_journey_type ON vehicle_journey.vehicle_journey USING btree (journey_type);
 
 --
+-- Name: vehicle_schedule_frame_user_id_priority_idx; Type: INDEX; Schema: vehicle_schedule; Owner: dbhasura
+--
+
+CREATE INDEX vehicle_schedule_frame_user_id_priority_idx ON vehicle_schedule.vehicle_schedule_frame USING btree (user_id, priority);
+
+--
 -- Name: idx_block_vehicle_service; Type: INDEX; Schema: vehicle_service; Owner: dbhasura
 --
 
@@ -4989,6 +5001,7 @@ CREATE TABLE vehicle_schedule.vehicle_schedule_frame (
     label text NOT NULL,
     validity_range daterange GENERATED ALWAYS AS (daterange(validity_start, validity_end, '[]'::text)) STORED NOT NULL,
     created_at timestamp with time zone DEFAULT now() NOT NULL,
+    user_id text,
     CONSTRAINT one_day_validity_priorities CHECK ((((priority = internal_utils.const_timetables_priority_special()) AND (validity_start = validity_end)) OR ((priority <> internal_utils.const_timetables_priority_special()) AND (validity_start <> validity_end)) OR (priority = internal_utils.const_timetables_priority_staging())))
 );
 
