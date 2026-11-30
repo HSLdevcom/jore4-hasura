@@ -13,6 +13,7 @@ export const stagingSunApril2024VehicleScheduleFrame = {
     priority: TimetablePriority.Staging,
     name: 'Huhtikuun (staging) sunnuntait 2024',
     created_at: parseDateTime('2021-01-01T02:34:56.789+02:00'),
+    user_id: 'c6f94e4a-1f1e-4b6e-9a9e-9b2a0c3d4e5f',
   }),
 };
 
@@ -70,6 +71,7 @@ export const stagingSunApril2024Timetable = {
       priority: TimetablePriority.Staging,
       name: 'Huhtikuun (staging) sunnuntait 2024',
       created_at: parseDateTime('2021-01-01T02:34:56.789+02:00'),
+      user_id: 'c6f94e4a-1f1e-4b6e-9a9e-9b2a0c3d4e5f',
       _vehicle_services: {
         sun: {
           day_type_id: defaultDayTypeIds.SUNDAY,

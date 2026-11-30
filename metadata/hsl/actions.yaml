@@ -9,6 +9,10 @@ actions:
           template: '{{$body.input.arg1}}'
         method: POST
         query_params: {}
+        request_headers:
+          add_headers:
+            x-hasura-user-id: '{{$session_variables["x-hasura-user-id"]}}'
+          remove_headers: []
         template_engine: Kriti
         version: 2
   - name: replaceTimetables
@@ -21,6 +25,10 @@ actions:
           template: '{{$body.input.arg1}}'
         method: POST
         query_params: {}
+        request_headers:
+          add_headers:
+            x-hasura-user-id: '{{$session_variables["x-hasura-user-id"]}}'
+          remove_headers: []
         template_engine: Kriti
         version: 2
   - name: toCombineTargetVehicleScheduleFrameId
@@ -33,7 +41,8 @@ actions:
           stagingVehicleScheduleFrameId: '{{$body.input.arg1.stagingVehicleScheduleFrameId}}'
           targetPriority: '{{$body.input.arg1.targetPriority}}'
         request_headers:
-          add_headers: {}
+          add_headers:
+            x-hasura-user-id: '{{$session_variables["x-hasura-user-id"]}}'
           remove_headers:
             - content-type
         template_engine: Kriti
@@ -48,7 +57,8 @@ actions:
           stagingVehicleScheduleFrameId: '{{$body.input.arg1.stagingVehicleScheduleFrameId}}'
           targetPriority: '{{$body.input.arg1.targetPriority}}'
         request_headers:
-          add_headers: {}
+          add_headers:
+            x-hasura-user-id: '{{$session_variables["x-hasura-user-id"]}}'
           remove_headers:
             - content-type
         template_engine: Kriti

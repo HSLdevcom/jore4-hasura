@@ -42,6 +42,7 @@ export type VehicleScheduleFrame = {
   validity_end: Temporal.PlainDate;
   priority: TimetablePriority;
   created_at?: Temporal.ZonedDateTime;
+  user_id?: string | null;
 };
 
 export const vehicleScheduleFrameProps: Property[] = [
@@ -52,6 +53,7 @@ export const vehicleScheduleFrameProps: Property[] = [
   'validity_end',
   'priority',
   'created_at',
+  'user_id',
 ];
 
 export type VehicleService = {
