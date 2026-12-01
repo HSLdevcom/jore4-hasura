@@ -1,0 +1,13 @@
+table:
+  name: route_search
+  schema: route
+array_relationships:
+  - name: journey_patterns
+    using:
+      manual_configuration:
+        column_mapping:
+          route_id: on_route_id
+        insertion_order: null
+        remote_table:
+          name: journey_pattern
+          schema: journey_pattern
