@@ -107,6 +107,11 @@ jobs:
         uses: HSLdevcom/jore4-tools/github-actions/setup-e2e-environment@main
         with:
           hasura_version: '${{ matrix.dockerImage }}'
+          tiamat_version: 'crjore4prod001.azurecr.io/jore4-tiamat:use-main-database-2026-12-01-d439a58d269dc68f5bf0fbff17170c865eb9b158'
+          ui_version: 'crjore4prod001.azurecr.io/jore4-ui:use-main-db-2026-12-01-6f8f5534680c0e8fdc0ab276874a42558fc5ae0d'
+          cypress_version: 'crjore4prod001.azurecr.io/jore4-cypress:use-main-db-2026-12-01-6f8f5534680c0e8fdc0ab276874a42558fc5ae0d'
+          timetablesapi_version: 'crjore4prod001.azurecr.io/jore4-timetables-api:use-main-database-my-2026-12-01-e5a40c12df60247c150346486f53ed98fb5a6353'
+          custom_docker_compose: '.github/docker-compose.ci.yml'
 
       # Running the all migrations down and up to make sure that they all work as intended
       - name: Run migration tests for both network and timetables databases
@@ -137,6 +142,11 @@ jobs:
         uses: HSLdevcom/jore4-tools/github-actions/setup-e2e-environment@main
         with:
           hasura_version: '${{ matrix.dockerImage }}'
+          tiamat_version: 'crjore4prod001.azurecr.io/jore4-tiamat:use-main-database-2026-12-01-d439a58d269dc68f5bf0fbff17170c865eb9b158'
+          ui_version: 'crjore4prod001.azurecr.io/jore4-ui:use-main-db-2026-12-01-6f8f5534680c0e8fdc0ab276874a42558fc5ae0d'
+          cypress_version: 'crjore4prod001.azurecr.io/jore4-cypress:use-main-db-2026-12-01-6f8f5534680c0e8fdc0ab276874a42558fc5ae0d'
+          timetablesapi_version: 'crjore4prod001.azurecr.io/jore4-timetables-api:use-main-database-my-2026-12-01-e5a40c12df60247c150346486f53ed98fb5a6353'
+          custom_docker_compose: '.github/docker-compose.ci.yml'
 
       - name: Enable corepack
         run: corepack enable
@@ -163,6 +173,11 @@ jobs:
       - run_dump_tests
       - run_migration_tests
       - run_integration_tests
-    uses: HSLdevcom/jore4-tools/.github/workflows/shared-run-e2e.yml@main
+    uses: HSLdevcom/jore4-tools/.github/workflows/shared-run-e2e.yml@use-main-db
     with:
       hasura_version: "${{ needs.publish_hsl_docker_image_to_acr.outputs.docker_image }}"
+      tiamat_version: "crjore4prod001.azurecr.io/jore4-tiamat:use-main-database-2026-12-01-d439a58d269dc68f5bf0fbff17170c865eb9b158"
+      ui_version: 'crjore4prod001.azurecr.io/jore4-ui:use-main-db-2026-12-01-6f8f5534680c0e8fdc0ab276874a42558fc5ae0d'
+      cypress_version: 'crjore4prod001.azurecr.io/jore4-cypress:use-main-db-2026-12-01-6f8f5534680c0e8fdc0ab276874a42558fc5ae0d'
+      timetablesapi_version: 'crjore4prod001.azurecr.io/jore4-timetables-api:use-main-database-my-2026-12-01-e5a40c12df60247c150346486f53ed98fb5a6353'
+      custom_docker_compose: ".github/docker-compose.ci.yml"
