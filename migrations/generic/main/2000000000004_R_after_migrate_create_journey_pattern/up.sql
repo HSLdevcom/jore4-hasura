@@ -757,8 +757,13 @@ BEGIN
   PERFORM network.create_verify_infra_link_stop_refs_queue_temp_table();
 
   INSERT INTO updated_route (route_id)
-  SELECT route_id
-  FROM old_table
+  SELECT DISTINCT r.route_id
+  FROM old_table deleted_route
+         JOIN network.route r
+              ON r.label = deleted_route.label
+                AND r.direction = deleted_route.direction
+                AND internal_utils.daterange_closed_upper(r.validity_start, r.validity_end) &&
+                    internal_utils.daterange_closed_upper(deleted_route.validity_start, deleted_route.validity_end)
   ON CONFLICT DO NOTHING;
 
   RETURN NULL;
