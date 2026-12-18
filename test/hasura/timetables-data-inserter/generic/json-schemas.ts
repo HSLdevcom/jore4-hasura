@@ -82,8 +82,8 @@ const stopPointSchema = z
 
 const journeyPatternRefSchema = z
   .object({
-    journey_pattern_ref_id: z.string().uuid().optional(),
-    journey_pattern_id: z.string().uuid().optional(),
+    journey_pattern_ref_id: z.string().guid().optional(),
+    journey_pattern_id: z.string().guid().optional(),
     observation_timestamp: dateTimeSchema.optional(),
     snapshot_timestamp: dateTimeSchema.optional(),
     type_of_line: z.nativeEnum(TypeOfLine).optional(),
@@ -98,13 +98,13 @@ const journeyPatternRefSchema = z
 
 export const timetabledPassingTimeSchema = z
   .object({
-    timetabled_passing_time_id: z.string().uuid().optional(),
+    timetabled_passing_time_id: z.string().guid().optional(),
     arrival_time: durationSchema.nullable().optional(),
     departure_time: durationSchema.nullable().optional(),
-    vehicle_journey_id: z.string().uuid().optional(),
+    vehicle_journey_id: z.string().guid().optional(),
     scheduled_stop_point_in_journey_pattern_ref_id: z
       .string()
-      .uuid()
+      .guid()
       .optional(),
     _scheduled_stop_point_label: z.string(),
   })
@@ -112,9 +112,9 @@ export const timetabledPassingTimeSchema = z
 
 export const vehicleJourneySchema = z
   .object({
-    vehicle_journey_id: z.string().uuid().optional(),
-    block_id: z.string().uuid().optional(),
-    journey_pattern_ref_id: z.string().uuid().optional(),
+    vehicle_journey_id: z.string().guid().optional(),
+    block_id: z.string().guid().optional(),
+    journey_pattern_ref_id: z.string().guid().optional(),
 
     _journey_pattern_ref_name: z.string(),
     _passing_times: z.array(timetabledPassingTimeSchema).optional(),
@@ -123,29 +123,29 @@ export const vehicleJourneySchema = z
 
 export const vehicleServiceBlockSchema = z
   .object({
-    block_id: z.string().uuid().optional(),
-    vehicle_service_id: z.string().uuid().optional(),
+    block_id: z.string().guid().optional(),
+    vehicle_service_id: z.string().guid().optional(),
 
-    _vehicle_journeys: z.record(vehicleJourneySchema).optional(),
+    _vehicle_journeys: z.record(z.string(), vehicleJourneySchema).optional(),
   })
   .strict();
 
 export const vehicleServiceSchema = z
   .object({
-    vehicle_service_id: z.string().uuid().optional(),
+    vehicle_service_id: z.string().guid().optional(),
     day_type_id: z
       .enum(defaultDayTypeIdKeys)
       .transform((dayTypeIdKey) => defaultDayTypeIds[dayTypeIdKey])
-      .or(z.string().uuid()),
-    vehicle_schedule_frame_id: z.string().uuid().optional(),
+      .or(z.string().guid()),
+    vehicle_schedule_frame_id: z.string().guid().optional(),
 
-    _blocks: z.record(vehicleServiceBlockSchema).optional(),
+    _blocks: z.record(z.string(), vehicleServiceBlockSchema).optional(),
   })
   .strict();
 
 export const vehicleScheduleFrameSchema = z
   .object({
-    vehicle_schedule_frame_id: z.string().uuid().optional(),
+    vehicle_schedule_frame_id: z.string().guid().optional(),
     label: z.string().optional(),
     // Note: ideally name and name_18n would be mutually exclusive, but there doesn't seem to be a way to implement that with zod.
     name: z.string().optional(),
@@ -159,13 +159,17 @@ export const vehicleScheduleFrameSchema = z
     created_at: dateTimeSchema.optional(),
     user_id: z.string().optional(),
 
-    _vehicle_services: z.record(vehicleServiceSchema).optional(),
+    _vehicle_services: z.record(z.string(), vehicleServiceSchema).optional(),
   })
   .strict();
 
 export const genericTimetablesJsonSchema = z
   .object({
-    _vehicle_schedule_frames: z.record(vehicleScheduleFrameSchema).optional(),
-    _journey_pattern_refs: z.record(journeyPatternRefSchema).optional(),
+    _vehicle_schedule_frames: z
+      .record(z.string(), vehicleScheduleFrameSchema)
+      .optional(),
+    _journey_pattern_refs: z
+      .record(z.string(), journeyPatternRefSchema)
+      .optional(),
   })
   .strict();

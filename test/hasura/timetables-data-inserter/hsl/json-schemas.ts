@@ -24,24 +24,24 @@ export const hslVehicleJourneySchema = genericVehicleJourneySchema.extend({
 
 export const hslVehicleServiceBlockSchema =
   genericVehicleServiceBlockSchema.extend({
-    _vehicle_journeys: z.record(hslVehicleJourneySchema).optional(),
+    _vehicle_journeys: z.record(z.string(), hslVehicleJourneySchema).optional(),
   });
 
 export const hslVehicleServiceSchema = genericVehicleServiceSchema.extend({
-  _blocks: z.record(hslVehicleServiceBlockSchema).optional(),
+  _blocks: z.record(z.string(), hslVehicleServiceBlockSchema).optional(),
 });
 
 const hslVehicleScheduleFramesSchema = genericVehicleScheduleFrameSchema.extend(
   {
     booking_label: z.string().optional(),
     booking_description_i18n: localizedStringSchema.optional(),
-    _vehicle_services: z.record(hslVehicleServiceSchema).optional(),
+    _vehicle_services: z.record(z.string(), hslVehicleServiceSchema).optional(),
   },
 );
 
 const substituteOperatingDayByLineTypeSchema = z
   .object({
-    substitute_operating_day_by_line_type_id: z.string().uuid().optional(),
+    substitute_operating_day_by_line_type_id: z.string().guid().optional(),
     type_of_line: z.nativeEnum(TypeOfLine).optional(),
     superseded_date: dateSchema.optional(),
     substitute_day_of_week: z.nativeEnum(DayOfWeek).nullable().optional(),
@@ -54,14 +54,16 @@ const substituteOperatingDayByLineTypeSchema = z
 const substituteOperatingPeriodSchema = z
   .object({
     _substitute_operating_day_by_line_types: z
-      .record(substituteOperatingDayByLineTypeSchema)
+      .record(z.string(), substituteOperatingDayByLineTypeSchema)
       .optional(),
   })
   .strict();
 
 export const hslTimetablesJsonSchema = genericTimetablesJsonSchema.extend({
-  _vehicle_schedule_frames: z.record(hslVehicleScheduleFramesSchema).optional(),
+  _vehicle_schedule_frames: z
+    .record(z.string(), hslVehicleScheduleFramesSchema)
+    .optional(),
   _substitute_operating_periods: z
-    .record(substituteOperatingPeriodSchema)
+    .record(z.string(), substituteOperatingPeriodSchema)
     .optional(),
 });
