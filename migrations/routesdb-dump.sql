@@ -980,6 +980,13 @@ GRANT ALL ON FUNCTION public."json"(public.geometry) TO dbhasura;
 GRANT ALL ON FUNCTION public."json"(public.geometry) TO dbimporter;
 
 --
+-- Name: FUNCTION _postgis_check_library_version(scripts_version text, library_version text); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public._postgis_check_library_version(scripts_version text, library_version text) TO dbhasura;
+GRANT ALL ON FUNCTION public._postgis_check_library_version(scripts_version text, library_version text) TO dbimporter;
+
+--
 -- Name: FUNCTION _postgis_deprecate(oldname text, newname text, version text); Type: ACL; Schema: public; Owner: dbadmin
 --
 
@@ -1013,6 +1020,13 @@ GRANT ALL ON FUNCTION public._postgis_pgsql_version() TO dbimporter;
 
 GRANT ALL ON FUNCTION public._postgis_scripts_pgsql_version() TO dbhasura;
 GRANT ALL ON FUNCTION public._postgis_scripts_pgsql_version() TO dbimporter;
+
+--
+-- Name: FUNCTION _postgis_scripts_version_cmp_key(ver text); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public._postgis_scripts_version_cmp_key(ver text) TO dbhasura;
+GRANT ALL ON FUNCTION public._postgis_scripts_version_cmp_key(ver text) TO dbimporter;
 
 --
 -- Name: FUNCTION _postgis_selectivity(tbl regclass, att_name text, geom public.geometry, mode text); Type: ACL; Schema: public; Owner: dbadmin
@@ -3038,6 +3052,13 @@ GRANT ALL ON FUNCTION public.geog_brin_inclusion_merge(internal, internal) TO db
 GRANT ALL ON FUNCTION public.geog_brin_inclusion_merge(internal, internal) TO dbimporter;
 
 --
+-- Name: FUNCTION geog_brin_inclusion_mergeable(internal, internal); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.geog_brin_inclusion_mergeable(internal, internal) TO dbhasura;
+GRANT ALL ON FUNCTION public.geog_brin_inclusion_mergeable(internal, internal) TO dbimporter;
+
+--
 -- Name: FUNCTION geography(bytea); Type: ACL; Schema: public; Owner: dbadmin
 --
 
@@ -3290,6 +3311,13 @@ GRANT ALL ON FUNCTION public.geom3d_brin_inclusion_merge(internal, internal) TO 
 GRANT ALL ON FUNCTION public.geom3d_brin_inclusion_merge(internal, internal) TO dbimporter;
 
 --
+-- Name: FUNCTION geom3d_brin_inclusion_mergeable(internal, internal); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.geom3d_brin_inclusion_mergeable(internal, internal) TO dbhasura;
+GRANT ALL ON FUNCTION public.geom3d_brin_inclusion_mergeable(internal, internal) TO dbimporter;
+
+--
 -- Name: FUNCTION geom4d_brin_inclusion_add_value(internal, internal, internal, internal); Type: ACL; Schema: public; Owner: dbadmin
 --
 
@@ -3302,6 +3330,13 @@ GRANT ALL ON FUNCTION public.geom4d_brin_inclusion_add_value(internal, internal,
 
 GRANT ALL ON FUNCTION public.geom4d_brin_inclusion_merge(internal, internal) TO dbhasura;
 GRANT ALL ON FUNCTION public.geom4d_brin_inclusion_merge(internal, internal) TO dbimporter;
+
+--
+-- Name: FUNCTION geom4d_brin_inclusion_mergeable(internal, internal); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.geom4d_brin_inclusion_mergeable(internal, internal) TO dbhasura;
+GRANT ALL ON FUNCTION public.geom4d_brin_inclusion_mergeable(internal, internal) TO dbimporter;
 
 --
 -- Name: FUNCTION geometry(bytea); Type: ACL; Schema: public; Owner: dbadmin
@@ -4837,6 +4872,13 @@ GRANT ALL ON FUNCTION public.st_3dextent(public.geometry) TO dbhasura;
 GRANT ALL ON FUNCTION public.st_3dextent(public.geometry) TO dbimporter;
 
 --
+-- Name: FUNCTION st_3dinterpolatepoint(line public.geometry, point public.geometry); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_3dinterpolatepoint(line public.geometry, point public.geometry) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_3dinterpolatepoint(line public.geometry, point public.geometry) TO dbimporter;
+
+--
 -- Name: FUNCTION st_3dintersects(geom1 public.geometry, geom2 public.geometry); Type: ACL; Schema: public; Owner: dbadmin
 --
 
@@ -5432,6 +5474,13 @@ GRANT ALL ON FUNCTION public.st_buildarea(public.geometry) TO dbhasura;
 GRANT ALL ON FUNCTION public.st_buildarea(public.geometry) TO dbimporter;
 
 --
+-- Name: FUNCTION st_catmullromsmoothing(public.geometry, integer); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_catmullromsmoothing(public.geometry, integer) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_catmullromsmoothing(public.geometry, integer) TO dbimporter;
+
+--
 -- Name: FUNCTION st_centroid(public.geography, use_spheroid boolean); Type: ACL; Schema: public; Owner: dbadmin
 --
 
@@ -5535,6 +5584,13 @@ GRANT ALL ON FUNCTION public.st_clusterintersectingwin(public.geometry) TO dbimp
 
 GRANT ALL ON FUNCTION public.st_clusterkmeans(geom public.geometry, k integer, max_radius double precision) TO dbhasura;
 GRANT ALL ON FUNCTION public.st_clusterkmeans(geom public.geometry, k integer, max_radius double precision) TO dbimporter;
+
+--
+-- Name: FUNCTION st_clusterrelatewin(geom public.geometry, relate_matrix text); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_clusterrelatewin(geom public.geometry, relate_matrix text) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_clusterrelatewin(geom public.geometry, relate_matrix text) TO dbimporter;
 
 --
 -- Name: FUNCTION st_clusterwithin(public.geometry, double precision); Type: ACL; Schema: public; Owner: dbadmin
@@ -5642,6 +5698,13 @@ GRANT ALL ON FUNCTION public.st_containsproperly(geom1 public.geometry, geom2 pu
 GRANT ALL ON FUNCTION public.st_containsproperly(geom1 public.geometry, geom2 public.geometry) TO dbimporter;
 
 --
+-- Name: FUNCTION st_controlpoints(nurbscurve public.geometry); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_controlpoints(nurbscurve public.geometry) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_controlpoints(nurbscurve public.geometry) TO dbimporter;
+
+--
 -- Name: FUNCTION st_convexhull(public.geometry); Type: ACL; Schema: public; Owner: dbadmin
 --
 
@@ -5661,6 +5724,20 @@ GRANT ALL ON FUNCTION public.st_coorddim(geometry public.geometry) TO dbimporter
 
 GRANT ALL ON FUNCTION public.st_coverageclean(geom public.geometry, gapmaximumwidth double precision, snappingdistance double precision, overlapmergestrategy text) TO dbhasura;
 GRANT ALL ON FUNCTION public.st_coverageclean(geom public.geometry, gapmaximumwidth double precision, snappingdistance double precision, overlapmergestrategy text) TO dbimporter;
+
+--
+-- Name: FUNCTION st_coverageedges(geom public.geometry, edgetype integer); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_coverageedges(geom public.geometry, edgetype integer) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_coverageedges(geom public.geometry, edgetype integer) TO dbimporter;
+
+--
+-- Name: FUNCTION st_coverageedges(geoms public.geometry[], edgetype integer); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_coverageedges(geoms public.geometry[], edgetype integer) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_coverageedges(geoms public.geometry[], edgetype integer) TO dbimporter;
 
 --
 -- Name: FUNCTION st_coverageinvalidedges(geom public.geometry, tolerance double precision); Type: ACL; Schema: public; Owner: dbadmin
@@ -5759,6 +5836,13 @@ GRANT ALL ON FUNCTION public.st_curven(geometry public.geometry, i integer) TO d
 
 GRANT ALL ON FUNCTION public.st_curvetoline(geom public.geometry, tol double precision, toltype integer, flags integer) TO dbhasura;
 GRANT ALL ON FUNCTION public.st_curvetoline(geom public.geometry, tol double precision, toltype integer, flags integer) TO dbimporter;
+
+--
+-- Name: FUNCTION st_degree(nurbscurve public.geometry); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_degree(nurbscurve public.geometry) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_degree(nurbscurve public.geometry) TO dbimporter;
 
 --
 -- Name: FUNCTION st_delaunaytriangles(g1 public.geometry, tolerance double precision, flags integer); Type: ACL; Schema: public; Owner: dbadmin
@@ -5901,6 +5985,13 @@ GRANT ALL ON FUNCTION public.st_dwithin(text, text, double precision) TO dbhasur
 GRANT ALL ON FUNCTION public.st_dwithin(text, text, double precision) TO dbimporter;
 
 --
+-- Name: FUNCTION st_endm(public.geometry); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_endm(public.geometry) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_endm(public.geometry) TO dbimporter;
+
+--
 -- Name: FUNCTION st_endpoint(public.geometry); Type: ACL; Schema: public; Owner: dbadmin
 --
 
@@ -5941,6 +6032,13 @@ GRANT ALL ON FUNCTION public.st_estimatedextent(text, text, text) TO dbimporter;
 
 GRANT ALL ON FUNCTION public.st_estimatedextent(text, text, text, boolean) TO dbhasura;
 GRANT ALL ON FUNCTION public.st_estimatedextent(text, text, text, boolean) TO dbimporter;
+
+--
+-- Name: FUNCTION st_evaluate(nurbscurve public.geometry, parameter double precision); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_evaluate(nurbscurve public.geometry, parameter double precision) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_evaluate(nurbscurve public.geometry, parameter double precision) TO dbimporter;
 
 --
 -- Name: FUNCTION st_expand(box public.box2d, dx double precision, dy double precision); Type: ACL; Schema: public; Owner: dbadmin
@@ -6496,6 +6594,13 @@ GRANT ALL ON FUNCTION public.st_isempty(public.geometry) TO dbhasura;
 GRANT ALL ON FUNCTION public.st_isempty(public.geometry) TO dbimporter;
 
 --
+-- Name: FUNCTION st_isnurbscurve(public.geometry); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_isnurbscurve(public.geometry) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_isnurbscurve(public.geometry) TO dbimporter;
+
+--
 -- Name: FUNCTION st_ispolygonccw(public.geometry); Type: ACL; Schema: public; Owner: dbadmin
 --
 
@@ -6522,6 +6627,13 @@ GRANT ALL ON FUNCTION public.st_isring(public.geometry) TO dbimporter;
 
 GRANT ALL ON FUNCTION public.st_issimple(public.geometry) TO dbhasura;
 GRANT ALL ON FUNCTION public.st_issimple(public.geometry) TO dbimporter;
+
+--
+-- Name: FUNCTION st_issimpledetail(geom public.geometry, findalllocations integer, boundarynoderule integer, OUT simple boolean, OUT location public.geometry); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_issimpledetail(geom public.geometry, findalllocations integer, boundarynoderule integer, OUT simple boolean, OUT location public.geometry) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_issimpledetail(geom public.geometry, findalllocations integer, boundarynoderule integer, OUT simple boolean, OUT location public.geometry) TO dbimporter;
 
 --
 -- Name: FUNCTION st_isvalid(public.geometry); Type: ACL; Schema: public; Owner: dbadmin
@@ -6564,6 +6676,13 @@ GRANT ALL ON FUNCTION public.st_isvalidreason(public.geometry, integer) TO dbimp
 
 GRANT ALL ON FUNCTION public.st_isvalidtrajectory(public.geometry) TO dbhasura;
 GRANT ALL ON FUNCTION public.st_isvalidtrajectory(public.geometry) TO dbimporter;
+
+--
+-- Name: FUNCTION st_knots(nurbscurve public.geometry); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_knots(nurbscurve public.geometry) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_knots(nurbscurve public.geometry) TO dbimporter;
 
 --
 -- Name: FUNCTION st_largestemptycircle(geom public.geometry, tolerance double precision, boundary public.geometry, OUT center public.geometry, OUT nearest public.geometry, OUT radius double precision); Type: ACL; Schema: public; Owner: dbadmin
@@ -6818,6 +6937,13 @@ GRANT ALL ON FUNCTION public.st_locatebetweenelevations(geometry public.geometry
 GRANT ALL ON FUNCTION public.st_locatebetweenelevations(geometry public.geometry, fromelevation double precision, toelevation double precision) TO dbimporter;
 
 --
+-- Name: FUNCTION st_longestline(geom public.geometry); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_longestline(geom public.geometry) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_longestline(geom public.geometry) TO dbimporter;
+
+--
 -- Name: FUNCTION st_longestline(geom1 public.geometry, geom2 public.geometry); Type: ACL; Schema: public; Owner: dbadmin
 --
 
@@ -6865,6 +6991,13 @@ GRANT ALL ON FUNCTION public.st_makeline(public.geometry) TO dbimporter;
 
 GRANT ALL ON FUNCTION public.st_makeline(public.geometry[]) TO dbhasura;
 GRANT ALL ON FUNCTION public.st_makeline(public.geometry[]) TO dbimporter;
+
+--
+-- Name: FUNCTION st_makenurbscurve(degree integer, control_points public.geometry, weights double precision[], knots double precision[]); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_makenurbscurve(degree integer, control_points public.geometry, weights double precision[], knots double precision[]) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_makenurbscurve(degree integer, control_points public.geometry, weights double precision[], knots double precision[]) TO dbimporter;
 
 --
 -- Name: FUNCTION st_makepoint(double precision, double precision); Type: ACL; Schema: public; Owner: dbadmin
@@ -6923,6 +7056,13 @@ GRANT ALL ON FUNCTION public.st_makevalid(public.geometry) TO dbhasura;
 GRANT ALL ON FUNCTION public.st_makevalid(public.geometry) TO dbimporter;
 
 --
+-- Name: FUNCTION st_maxdistance(geom public.geometry); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_maxdistance(geom public.geometry) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_maxdistance(geom public.geometry) TO dbimporter;
+
+--
 -- Name: FUNCTION st_maxdistance(geom1 public.geometry, geom2 public.geometry); Type: ACL; Schema: public; Owner: dbadmin
 --
 
@@ -6935,13 +7075,6 @@ GRANT ALL ON FUNCTION public.st_maxdistance(geom1 public.geometry, geom2 public.
 
 GRANT ALL ON FUNCTION public.st_maximuminscribedcircle(public.geometry, OUT center public.geometry, OUT nearest public.geometry, OUT radius double precision) TO dbhasura;
 GRANT ALL ON FUNCTION public.st_maximuminscribedcircle(public.geometry, OUT center public.geometry, OUT nearest public.geometry, OUT radius double precision) TO dbimporter;
-
---
--- Name: FUNCTION st_memcollect(public.geometry); Type: ACL; Schema: public; Owner: dbadmin
---
-
-GRANT ALL ON FUNCTION public.st_memcollect(public.geometry) TO dbhasura;
-GRANT ALL ON FUNCTION public.st_memcollect(public.geometry) TO dbimporter;
 
 --
 -- Name: FUNCTION st_memsize(public.geometry); Type: ACL; Schema: public; Owner: dbadmin
@@ -6986,6 +7119,13 @@ GRANT ALL ON FUNCTION public.st_minimumclearanceline(public.geometry) TO dbhasur
 GRANT ALL ON FUNCTION public.st_minimumclearanceline(public.geometry) TO dbimporter;
 
 --
+-- Name: FUNCTION st_minimumspanningtree(public.geometry); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_minimumspanningtree(public.geometry) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_minimumspanningtree(public.geometry) TO dbimporter;
+
+--
 -- Name: FUNCTION st_mlinefromtext(text); Type: ACL; Schema: public; Owner: dbadmin
 --
 
@@ -7012,6 +7152,20 @@ GRANT ALL ON FUNCTION public.st_mlinefromwkb(bytea) TO dbimporter;
 
 GRANT ALL ON FUNCTION public.st_mlinefromwkb(bytea, integer) TO dbhasura;
 GRANT ALL ON FUNCTION public.st_mlinefromwkb(bytea, integer) TO dbimporter;
+
+--
+-- Name: FUNCTION st_mmax(public.geometry); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_mmax(public.geometry) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_mmax(public.geometry) TO dbimporter;
+
+--
+-- Name: FUNCTION st_mmin(public.geometry); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_mmin(public.geometry) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_mmin(public.geometry) TO dbimporter;
 
 --
 -- Name: FUNCTION st_mpointfromtext(text); Type: ACL; Schema: public; Owner: dbadmin
@@ -7068,6 +7222,13 @@ GRANT ALL ON FUNCTION public.st_mpolyfromwkb(bytea) TO dbimporter;
 
 GRANT ALL ON FUNCTION public.st_mpolyfromwkb(bytea, integer) TO dbhasura;
 GRANT ALL ON FUNCTION public.st_mpolyfromwkb(bytea, integer) TO dbimporter;
+
+--
+-- Name: FUNCTION st_msize(public.geometry); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_msize(public.geometry) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_msize(public.geometry) TO dbimporter;
 
 --
 -- Name: FUNCTION st_multi(public.geometry); Type: ACL; Schema: public; Owner: dbadmin
@@ -7182,6 +7343,13 @@ GRANT ALL ON FUNCTION public.st_nrings(public.geometry) TO dbhasura;
 GRANT ALL ON FUNCTION public.st_nrings(public.geometry) TO dbimporter;
 
 --
+-- Name: FUNCTION st_numcontrolpoints(nurbscurve public.geometry); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_numcontrolpoints(nurbscurve public.geometry) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_numcontrolpoints(nurbscurve public.geometry) TO dbimporter;
+
+--
 -- Name: FUNCTION st_numcurves(geometry public.geometry); Type: ACL; Schema: public; Owner: dbadmin
 --
 
@@ -7222,6 +7390,20 @@ GRANT ALL ON FUNCTION public.st_numpatches(public.geometry) TO dbimporter;
 
 GRANT ALL ON FUNCTION public.st_numpoints(public.geometry) TO dbhasura;
 GRANT ALL ON FUNCTION public.st_numpoints(public.geometry) TO dbimporter;
+
+--
+-- Name: FUNCTION st_nurbscurveisrational(nurbscurve public.geometry); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_nurbscurveisrational(nurbscurve public.geometry) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_nurbscurveisrational(nurbscurve public.geometry) TO dbimporter;
+
+--
+-- Name: FUNCTION st_nurbstolinestring(nurbscurve public.geometry, num_segments integer); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_nurbstolinestring(nurbscurve public.geometry, num_segments integer) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_nurbstolinestring(nurbscurve public.geometry, num_segments integer) TO dbimporter;
 
 --
 -- Name: FUNCTION st_offsetcurve(line public.geometry, distance double precision, params text); Type: ACL; Schema: public; Owner: dbadmin
@@ -7658,6 +7840,13 @@ GRANT ALL ON FUNCTION public.st_seteffectivearea(public.geometry, double precisi
 GRANT ALL ON FUNCTION public.st_seteffectivearea(public.geometry, double precision, integer) TO dbimporter;
 
 --
+-- Name: FUNCTION st_setendm(public.geometry, double precision); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_setendm(public.geometry, double precision) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_setendm(public.geometry, double precision) TO dbimporter;
+
+--
 -- Name: FUNCTION st_setpoint(public.geometry, integer, public.geometry); Type: ACL; Schema: public; Owner: dbadmin
 --
 
@@ -7677,6 +7866,13 @@ GRANT ALL ON FUNCTION public.st_setsrid(geog public.geography, srid integer) TO 
 
 GRANT ALL ON FUNCTION public.st_setsrid(geom public.geometry, srid integer) TO dbhasura;
 GRANT ALL ON FUNCTION public.st_setsrid(geom public.geometry, srid integer) TO dbimporter;
+
+--
+-- Name: FUNCTION st_setstartm(public.geometry, double precision); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_setstartm(public.geometry, double precision) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_setstartm(public.geometry, double precision) TO dbimporter;
 
 --
 -- Name: FUNCTION st_sharedpaths(geom1 public.geometry, geom2 public.geometry); Type: ACL; Schema: public; Owner: dbadmin
@@ -7817,6 +8013,13 @@ GRANT ALL ON FUNCTION public.st_srid(geog public.geography) TO dbimporter;
 
 GRANT ALL ON FUNCTION public.st_srid(geom public.geometry) TO dbhasura;
 GRANT ALL ON FUNCTION public.st_srid(geom public.geometry) TO dbimporter;
+
+--
+-- Name: FUNCTION st_startm(public.geometry); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_startm(public.geometry) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_startm(public.geometry) TO dbimporter;
 
 --
 -- Name: FUNCTION st_startpoint(public.geometry); Type: ACL; Schema: public; Owner: dbadmin
@@ -8001,6 +8204,13 @@ GRANT ALL ON FUNCTION public.st_voronoipolygons(g1 public.geometry, tolerance do
 GRANT ALL ON FUNCTION public.st_voronoipolygons(g1 public.geometry, tolerance double precision, extend_to public.geometry) TO dbimporter;
 
 --
+-- Name: FUNCTION st_weights(nurbscurve public.geometry); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_weights(nurbscurve public.geometry) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_weights(nurbscurve public.geometry) TO dbimporter;
+
+--
 -- Name: FUNCTION st_within(geom1 public.geometry, geom2 public.geometry); Type: ACL; Schema: public; Owner: dbadmin
 --
 
@@ -8050,6 +8260,13 @@ GRANT ALL ON FUNCTION public.st_xmin(public.box3d) TO dbhasura;
 GRANT ALL ON FUNCTION public.st_xmin(public.box3d) TO dbimporter;
 
 --
+-- Name: FUNCTION st_xsize(public.box3d); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_xsize(public.box3d) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_xsize(public.box3d) TO dbimporter;
+
+--
 -- Name: FUNCTION st_y(public.geometry); Type: ACL; Schema: public; Owner: dbadmin
 --
 
@@ -8069,6 +8286,13 @@ GRANT ALL ON FUNCTION public.st_ymax(public.box3d) TO dbimporter;
 
 GRANT ALL ON FUNCTION public.st_ymin(public.box3d) TO dbhasura;
 GRANT ALL ON FUNCTION public.st_ymin(public.box3d) TO dbimporter;
+
+--
+-- Name: FUNCTION st_ysize(public.box3d); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_ysize(public.box3d) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_ysize(public.box3d) TO dbimporter;
 
 --
 -- Name: FUNCTION st_z(public.geometry); Type: ACL; Schema: public; Owner: dbadmin
@@ -8097,6 +8321,13 @@ GRANT ALL ON FUNCTION public.st_zmflag(public.geometry) TO dbimporter;
 
 GRANT ALL ON FUNCTION public.st_zmin(public.box3d) TO dbhasura;
 GRANT ALL ON FUNCTION public.st_zmin(public.box3d) TO dbimporter;
+
+--
+-- Name: FUNCTION st_zsize(public.box3d); Type: ACL; Schema: public; Owner: dbadmin
+--
+
+GRANT ALL ON FUNCTION public.st_zsize(public.box3d) TO dbhasura;
+GRANT ALL ON FUNCTION public.st_zsize(public.box3d) TO dbimporter;
 
 --
 -- Name: FUNCTION text(public.geometry); Type: ACL; Schema: public; Owner: dbadmin
