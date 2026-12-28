@@ -100,7 +100,7 @@ jobs:
           hasura_version: '${{ matrix.dockerImage }}'
 
       # Running the all migrations down and up to make sure that they all work as intended
-      - name: Run migration tests for both network and timetables databases
+      - name: Run migration tests for main database
         run: ./scripts/test-migrations.sh
 
   run_integration_tests:
