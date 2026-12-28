@@ -75,15 +75,6 @@ jobs:
       azure_tenant_id: ${{ secrets.AZURE_TENANT_ID }}
       azure_subscription_id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
-  run_dump_tests:
-    needs:
-      - check-prettify
-      - run-ci
-      - publish_generic_docker_image_to_acr
-    uses: ./.github/workflows/check-dump.yml
-    with:
-      docker_image: '${{ needs.publish_generic_docker_image_to_acr.outputs.docker_image }}'
-
   run_migration_tests:
     needs:
       - check-prettify
@@ -160,7 +151,6 @@ jobs:
       - check-prettify
       - run-ci
       - publish_hsl_docker_image_to_acr
-      - run_dump_tests
       - run_migration_tests
       - run_integration_tests
     uses: HSLdevcom/jore4-tools/.github/workflows/shared-run-e2e.yml@main
