@@ -1,2 +1,2 @@
-DROP FUNCTION vehicle_service.get_timetables_and_substitute_operating_days;
-DROP FUNCTION vehicle_service.get_timetable_versions_by_journey_pattern_ids;
+DROP FUNCTION timetables.get_timetables_and_substitute_operating_days;
+DROP FUNCTION timetables.get_timetable_versions_by_journey_pattern_ids;
