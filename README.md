@@ -21,7 +21,6 @@ Hasura GraphQL server for JORE4.
     - [Integration and unit tests](#integration-and-unit-tests)
     - [HSL schema specific tests](#hsl-schema-specific-tests)
     - [Migration tests](#migration-tests)
-    - [Dump tests](#dump-tests)
     - [String interpolation tests](#string-interpolation-tests)
   - [Deployment](#deployment)
     - [Secrets used by the docker image](#secrets-used-by-the-docker-image)
@@ -499,23 +498,6 @@ To run the migration tests on the HSL datamodel or with seed data, just set the
 hasura image target in `./docker/docker-compose.custom.yml` to
 `target: hasura-seed` and start the dependencies as such. The same
 `./scripts/test-migrations.sh` script should work.
-
-### Dump tests
-
-We're using the generated dumps `./migrations/routesdb-dump.sql` and
-`./migrations/timetablesdb-dump.sql` to see the latest version of the legacy
-database schemas (`jore4e2e` and `timetablesdb`). This helps to see what actual
-changes happened after a potentially long and verbose migration script. The
-dumps exclude Hasura's `hdb_catalog` schema. Note that these dumps are sorted
-for comparability using the
-[pgdump-sort](https://github.com/tigra564/pgdump-sort) tool.
-
-These dumps are generated within the testdb docker container to assure version
-compatibility and to avoid unnecessary changes in git. To generate the dumps,
-execute `./scripts/generate-dumps.sh` while the latest version of the generic
-hasura container is running (`./scripts/start-dependencies.sh`).
-
-Note that CI also checks that the dumps are up-to-date.
 
 ### String interpolation tests
 

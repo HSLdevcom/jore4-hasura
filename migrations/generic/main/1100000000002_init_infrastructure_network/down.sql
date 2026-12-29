@@ -1,1 +1,16 @@
-SELECT 1;
+DROP TABLE network.distance_between_stops_calculation;
+DROP TABLE network.scheduled_stop_point_in_journey_pattern;
+DROP TABLE network.journey_pattern;
+DROP TABLE network.vehicle_mode_on_scheduled_stop_point;
+DROP TABLE network.scheduled_stop_point;
+DROP TABLE network.scheduled_stop_point_invariant;
+DROP TABLE network.timing_place;
+DROP TABLE network.infrastructure_link_along_route;
+DROP TABLE network.route;
+DROP TABLE network.line;
+DROP TABLE network.type_of_line;
+DROP TABLE network.route_direction;
+DROP TABLE infrastructure_network.vehicle_submode_on_infrastructure_link;
+DROP TABLE infrastructure_network.infrastructure_link;
+DROP TABLE infrastructure_network.direction;
+DROP TABLE infrastructure_network.external_source;

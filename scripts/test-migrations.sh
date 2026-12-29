@@ -3,12 +3,9 @@
 
 set -eu
 
-echo "testing network database down migrations:"
-docker exec hasura bash -c "cd /tmp/hasura-project && /bin/hasura-cli migrate apply --endpoint http://localhost:8080 --admin-secret hasura --database-name default --goto 1000000000000"
-echo "testing network database up migrations:"
-docker exec hasura bash -c "cd /tmp/hasura-project && /bin/hasura-cli migrate apply --endpoint http://localhost:8080 --admin-secret hasura --database-name default --up all"
-
-echo "testing timetables database down migrations:"
-docker exec hasura bash -c "cd /tmp/hasura-project && /bin/hasura-cli migrate apply --endpoint http://localhost:8080 --admin-secret hasura --database-name timetables --goto 1000000000000"
-echo "testing timetables database up migrations:"
-docker exec hasura bash -c "cd /tmp/hasura-project && /bin/hasura-cli migrate apply --endpoint http://localhost:8080 --admin-secret hasura --database-name timetables --up all"
+echo "testing main database up migrations:"
+docker exec hasura bash -c "cd /tmp/hasura-project && /bin/hasura-cli migrate apply --endpoint http://localhost:8080 --admin-secret hasura --database-name main --up all"
+echo "testing main database down migrations:"
+docker exec hasura bash -c "cd /tmp/hasura-project && /bin/hasura-cli migrate apply --endpoint http://localhost:8080 --admin-secret hasura --database-name main --goto 1000000000000"
+echo "retesting main database up migrations:"
+docker exec hasura bash -c "cd /tmp/hasura-project && /bin/hasura-cli migrate apply --endpoint http://localhost:8080 --admin-secret hasura --database-name main --up all"

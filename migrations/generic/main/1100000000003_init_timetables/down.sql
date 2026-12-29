@@ -1,1 +1,12 @@
-SELECT 1;
+DROP TABLE timetables.journey_patterns_in_vehicle_service;
+DROP TABLE timetables.day_type_active_on_day_of_week;
+DROP TABLE timetables.timetabled_passing_time;
+DROP TABLE timetables.vehicle_journey;
+DROP TABLE timetables.journey_type;
+DROP TABLE timetables.block;
+DROP TABLE timetables.vehicle_type;
+DROP TABLE timetables.vehicle_service;
+DROP TABLE timetables.vehicle_schedule_frame;
+DROP TABLE timetables.day_type;
+DROP TABLE timetables.scheduled_stop_point_in_journey_pattern_ref;
+DROP TABLE timetables.journey_pattern_ref;
